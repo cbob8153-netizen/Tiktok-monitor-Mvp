@@ -1,0 +1,12 @@
+{
+  "name": "Fieldnote Newsroom",
+  "short_name": "Newsroom",
+  "description": "Write and share your news stories.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f7f4",
+  "theme_color": "#101b2c",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

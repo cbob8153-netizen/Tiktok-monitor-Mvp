@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101b2c">
+    <meta name="description" content="A simple newsroom for turning your reporting into a shareable story.">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+    <title>Fieldnote Newsroom</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Fieldnote Newsroom home">
+        <span class="brand-mark">F</span>
+        <span>FIELDNOTE <small>NEWSROOM</small></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="live-indicator"><i></i> INDEPENDENT NEWS</span>
+        <button id="login-open" class="button button-outline" type="button">Editor sign in</button>
+        <button id="logout" class="button button-outline hidden" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="home-view" class="home-view">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">YOUR STORIES. YOUR NEWSROOM.</p>
+            <h1>Good reporting<br>deserves to be <em>heard.</em></h1>
+            <p class="hero-description">A home for your latest stories, made to read beautifully on any screen.</p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="signal signal-one"></div><div class="signal signal-two"></div>
+            <div class="news-card"><span class="news-card-label">FIELDNOTE / DAILY</span><strong>THE<br>STORY<br>MATTERS.</strong><span class="news-card-line"></span><span class="news-card-date">REPORTING THAT CONNECTS US</span></div>
+            <span class="art-caption">STORIES FROM THE FIELD</span>
+          </div>
+        </div>
+        <div class="section-heading">
+          <div><p class="eyebrow">THE LATEST</p><h2>Recent stories</h2></div>
+          <span id="story-count" class="muted"></span>
+        </div>
+        <div id="story-list" class="story-grid" aria-live="polite"></div>
+        <section id="empty-home" class="empty-state hidden">
+          <span class="empty-icon">✳</span><h3>Your first story starts here.</h3>
+          <p>When you publish a story from the newsroom, it will appear here for everyone to read.</p>
+          <button class="button button-dark login-trigger" type="button">Open your newsroom</button>
+        </section>
+      </section>
+
+      <section id="editor-view" class="editor-view hidden">
+        <div class="editor-intro">
+          <div><p class="eyebrow">THE EDIT DESK</p><h1>Your newsroom</h1><p class="muted">Write, shape, and publish stories from your phone or computer.</p></div>
+          <button id="new-story" class="button button-dark" type="button"><span>＋</span> New story</button>
+        </div>
+        <section class="storage-panel" aria-live="polite">
+          <div class="storage-icon">▤</div>
+          <div class="storage-copy"><strong>Website storage</strong><small id="storage-caption">Checking available server storage…</small></div>
+          <div class="storage-meter"><span id="storage-meter-fill"></span></div>
+          <span id="storage-available" class="storage-available"></span>
+        </section>
+        <div class="editor-layout">
+          <aside class="story-sidebar">
+            <div class="sidebar-heading"><h2>Stories</h2><span id="draft-count" class="count-pill">0</span></div>
+            <div id="editor-story-list" class="editor-story-list"></div>
+          </aside>
+          <section class="editor-main">
+            <form id="story-form">
+              <input id="story-id" type="hidden">
+              <div class="editor-head">
+                <div><span class="eyebrow">STORY BUILDER</span><h2 id="form-heading">Start a new story</h2></div>
+                <span id="save-status" class="save-status">Not saved yet</span>
+              </div>
+              <label class="field-label" for="title">Headline <span>Required</span></label>
+              <input id="title" class="text-input headline-input" maxlength="180" required placeholder="Write a clear, compelling headline">
+              <label class="field-label" for="summary">Short introduction <span>Shown on your homepage</span></label>
+              <textarea id="summary" class="text-input" rows="2" maxlength="400" placeholder="One or two sentences to invite people into the story"></textarea>
+              <div class="field-row">
+                <div><label class="field-label" for="category">Section</label><select id="category" class="text-input"><option>Local news</option><option>Community</option><option>Politics</option><option>Business</option><option>Culture</option><option>Sports</option><option>Opinion</option><option>World</option></select></div>
+                <div><label class="field-label" for="author">Byline</label><input id="author" class="text-input" maxlength="80" placeholder="Your name"></div>
+              </div>
+              <div class="script-panel">
+                <div class="panel-heading"><div><span class="number-tag">01</span><div><h3>Your script or notes</h3><p>Paste your spoken words, interview notes, or rough copy.</p></div></div><button id="format-script" class="text-button" type="button">Format as article <span>→</span></button></div>
+                <textarea id="script" class="text-input writing-area" rows="7" placeholder="Paste or type your script here. Separate paragraphs with a blank line."></textarea>
+              </div>
+              <div class="script-panel article-panel">
+                <div class="panel-heading"><div><span class="number-tag">02</span><div><h3>Article</h3><p>Review and edit the version readers will see.</p></div></div><span class="required-tag">Required to publish</span></div>
+                <textarea id="article" class="text-input writing-area article-area" rows="9" required placeholder="Write or format your story here. Separate paragraphs with a blank line."></textarea>
+              </div>
+              <div class="script-panel">
+                <div class="panel-heading"><div><span class="number-tag">03</span><div><h3>Media &amp; presenters</h3><p>Add your own media and choose a studio layout.</p></div></div></div>
+                <div class="upload-grid">
+                  <label class="upload-box"><span class="upload-icon">▧</span><strong>Story image</strong><small>JPG, PNG, or WebP</small><input type="file" id="image-file" accept="image/jpeg,image/png,image/webp"><span id="image-name" class="file-name">Choose image</span></label>
+                  <label class="upload-box"><span class="upload-icon">▶</span><strong>Video</strong><small>MP4, MOV, or WebM</small><input type="file" id="video-file" accept="video/mp4,video/quicktime,video/webm"><span id="video-name" class="file-name">Choose video</span></label>
+                  <label class="upload-box"><span class="upload-icon">♫</span><strong>Audio</strong><small>MP3, M4A, WAV, or OGG</small><input type="file" id="audio-file" accept="audio/mpeg,audio/mp4,audio/wav,audio/ogg"><span id="audio-name" class="file-name">Choose audio</span></label>
+                </div>
+                <div class="presenter-row"><div><strong>Studio preview</strong><small>Choose the layout for your story page</small></div><div class="presenter-options"><label><input type="radio" name="presenter" value="solo" checked><span>One presenter</span></label><label><input type="radio" name="presenter" value="duo"><span>Two presenters</span></label></div></div>
+                <div id="studio-preview" class="studio-preview solo">
+                  <div class="studio-screen"><span class="studio-live">FIELDNOTE / ON AIR</span><div class="studio-anchors"><div class="anchor"><span class="anchor-head"></span><span class="anchor-body"></span></div><div class="anchor second-anchor"><span class="anchor-head"></span><span class="anchor-body"></span></div></div><div class="lower-third"><span>FIELDNOTE NEWS</span><strong id="preview-headline">Your story headline</strong></div></div>
+                  <p>This is a visual layout preview, not a generated presenter video.</p>
+                </div>
+                <div class="tiktok-panel">
+                  <div class="tiktok-heading"><div><strong>Share video to TikTok</strong><small>Upload this story's saved video to your connected account.</small></div><span class="tiktok-mark">♪</span></div>
+                  <p id="tiktok-status" class="tiktok-status">Checking TikTok connection…</p>
+                  <div id="tiktok-actions" class="hidden">
+                    <div class="tiktok-settings">
+                      <div><label class="field-label" for="tiktok-title">TikTok caption</label><textarea id="tiktok-title" class="text-input" rows="2" maxlength="2200" placeholder="Write a caption for your video"></textarea></div>
+                      <div><label class="field-label" for="tiktok-privacy">Who can watch?</label><select id="tiktok-privacy" class="text-input"></select></div>
+                    </div>
+                    <div class="tiktok-controls">
+                      <label><input id="tiktok-comments" type="checkbox" checked> Allow comments</label>
+                      <label><input id="tiktok-duet" type="checkbox" checked> Allow Duet</label>
+                      <label><input id="tiktok-stitch" type="checkbox" checked> Allow Stitch</label>
+                    </div>
+                    <button id="tiktok-publish" class="button button-dark" type="button">Upload video to TikTok <span>↗</span></button>
+                    <button id="tiktok-disconnect" class="text-button tiktok-disconnect" type="button">Disconnect account</button>
+                  </div>
+                  <button id="tiktok-connect" class="button button-outline-dark" type="button">Connect TikTok account <span>↗</span></button>
+                  <small class="tiktok-note">Requires an approved TikTok developer app and account permission. TikTok controls the available privacy settings.</small>
+                </div>
+              </div>
+              <div class="form-actions"><button id="save-draft" class="button button-outline-dark" type="button">Save draft</button><button id="publish-story" class="button button-dark" type="submit">Publish story <span>→</span></button></div>
+              <div id="editor-message" class="message" role="status"></div>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <article id="article-view" class="article-view hidden"></article>
+    </main>
+    <footer class="footer"><span class="brand-footer">FIELDNOTE NEWSROOM</span><span>Independent stories, made to be shared.</span><button id="install-app" class="text-button hidden" type="button">Add to home screen</button></footer>
+
+    <dialog id="login-dialog" class="login-dialog">
+      <form id="login-form" method="dialog">
+        <button class="dialog-close" type="button" aria-label="Close">×</button>
+        <span class="brand-mark">F</span><p class="eyebrow">THE EDIT DESK</p><h2>Welcome back.</h2><p class="muted">Sign in to write and publish your stories.</p>
+        <label class="field-label" for="password">Editor password</label><input id="password" class="text-input" type="password" autocomplete="current-password" required>
+        <button class="button button-dark login-submit" type="submit">Sign in <span>→</span></button>
+        <p id="login-error" class="error-text" role="alert"></p>
+      </form>
+    </dialog>
+    <div id="toast" class="toast" role="status"></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
